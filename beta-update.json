@@ -5,7 +5,7 @@
   "installerVersion": "0.10.0-beta",
   "releaseDate": "2026-12-15",
   "requireFullInstaller": true,
-  "changelog": "ERTMS · Nueva numeración beta\n• Aplicación externa para Train Simulator Classic basada en 1.1.18.\n• Actualizaciones desde PolarisESP/ERTMS con manifiesto directo.\n• Las versiones 1.x requieren instalar esta beta manualmente una vez.",
+  "changelog": "ERTMS · Beta para Train Simulator Classic\n• Pantalla externa con telemetría de Train Simulator Classic.\n• Actualizaciones desde PolarisESP/ERTMS con manifiesto directo.\n• Conexión a móvil y tablet mediante código QR.",
   "dist": {
     "version": "0.10.0-beta",
     "filename": "dist.zip",

@@ -12,12 +12,10 @@
 
 ## Español
 
-**Desde 1.x** · La numeración se reinicia. Instala esta beta manualmente una vez y usa el acceso directo ERTMS Beta. La antigua beta 1.2.1 puede permanecer instalada por separado.
-
 ### Tu primera circulación
 
 1. **Instala ERTMS** con [ERTMS_Setup.exe](https://github.com/PolarisESP/ERTMS/releases/download/v0.10.0-beta/ERTMS_Setup.exe). El instalador incluye la interfaz y el puente de telemetría. No necesitas instalar Python ni Node.js, y no se modifican las cabinas.
-2. **Abre un escenario** en Train Simulator Classic, toma el control del tren y abre ERTMS. Introduce el número de maquinista, el número de tren y los datos de la composición.
+2. **Abre un escenario** en Train Simulator Classic, toma el control del tren y abre **ERTMS Beta** desde el escritorio. Introduce el número de maquinista, el número de tren y los datos de la composición.
 3. **Durante la marcha**, consulta la velocidad actual en el velocímetro. Si hay datos de vía, el panel de planificación muestra los próximos cambios de velocidad y la distancia al objetivo. Los avisos y cambios de modo aparecen en el registro inferior.
 4. **Prepara las paradas** desde Herramientas. Puedes importar las del escenario, seleccionar las de tu servicio y guardar la selección por ruta y escenario. La distancia estimada al marcador de estación puede diferir de la distancia real por vía.
 
@@ -56,12 +54,10 @@ Por ejemplo, los perfiles del S-103 y el BR 407 buscan canales de velocidad obje
 
 ## English
 
-**Coming from 1.x?** The version numbering has restarted. Install this beta manually once and use the ERTMS Beta shortcut. The older 1.2.1 beta can remain installed separately.
-
 ### Your first run
 
 1. **Install ERTMS** using [ERTMS_Setup.exe](https://github.com/PolarisESP/ERTMS/releases/download/v0.10.0-beta/ERTMS_Setup.exe). It includes the display and telemetry bridge. No separate Python or Node.js installation is needed. The installer leaves cab models untouched.
-2. **Start a scenario** in Train Simulator Classic, take control of the train and launch ERTMS. Enter your driver ID, train number and formation details.
+2. **Start a scenario** in Train Simulator Classic, take control of the train and launch **ERTMS Beta** from your desktop. Enter your driver ID, train number and formation details.
 3. **While driving**, read your current speed on the dial. When track data is available, the planning area shows upcoming speed changes and the distance to the target. The lower message log records alerts and mode changes.
 4. **Plan your stops** in the Tools menu. Import scenario stops, select the ones served by your train and save the selection for that route and scenario. Estimated distance to a station marker may differ from actual track distance.
 

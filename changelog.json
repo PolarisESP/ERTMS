@@ -5,11 +5,11 @@
       "version": "0.10.0-beta",
       "date": "2026-12-15",
       "channel": "beta",
-      "title": "ERTMS · Nueva numeración beta",
+      "title": "ERTMS · Beta para Train Simulator Classic",
       "changes": [
-        "Aplicación externa para Train Simulator Classic basada en 1.1.18.",
+        "Pantalla externa con telemetría de Train Simulator Classic.",
         "Actualizaciones desde PolarisESP/ERTMS con manifiesto directo.",
-        "Las versiones 1.x requieren instalar esta beta manualmente una vez."
+        "Conexión a móvil y tablet mediante código QR."
       ]
     },
     {
