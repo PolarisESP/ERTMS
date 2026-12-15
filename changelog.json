@@ -1,6 +1,17 @@
 {
-  "currentVersion": "1.1.18",
+  "currentVersion": "0.10.0-beta",
   "releases": [
+    {
+      "version": "0.10.0-beta",
+      "date": "2026-12-15",
+      "channel": "beta",
+      "title": "ERTMS · Nueva numeración beta",
+      "changes": [
+        "Aplicación externa para Train Simulator Classic basada en 1.1.18.",
+        "Actualizaciones desde PolarisESP/ERTMS con manifiesto directo.",
+        "Las versiones 1.x requieren instalar esta beta manualmente una vez."
+      ]
+    },
     {
       "version": "1.1.18",
       "date": "2026-12-10",
@@ -67,7 +78,7 @@
       "channel": "beta",
       "title": "Beta 1.1.12 — Soporte S-100, S-102, S-112, S-130 y Separación General de Rutas Próximas",
       "changes": [
-        "Añadido soporte completo (instalador Lua/Polaris, perfil de controles y velocímetro adaptado) para Renfe AVE S-100, S-102, S-112 (400 km/h) y Alvia S-130 (250 km/h), con lectura real de control de crucero (AFB_Speed / SpeedSet).",
+        "Añadido soporte completo (instalador Lua/ERTMS, perfil de controles y velocímetro adaptado) para Renfe AVE S-100, S-102, S-112 (400 km/h) y Alvia S-130 (250 km/h), con lectura real de control de crucero (AFB_Speed / SpeedSet).",
         "Generalizada la separación de rutas próximas entre sí en route_sync.py: distinción de ancho 1435 mm (LAV/AVE) frente a ancho convencional, afinidad reforzada por escenario activo e histéresis estricta para evitar saltos entre líneas paralelas."
       ]
     },
@@ -231,7 +242,7 @@
       "version": "1.0.0",
       "date": "2026-11-26",
       "channel": "stable",
-      "title": "v1.0.0 — Lanzamiento inicial ERTMS Polaris",
+      "title": "v1.0.0 — Lanzamiento inicial ERTMS",
       "changes": [
         "Overlay desktop Electron + Puente RailDriver 50 Hz + wrappers Lua S-103/BR407.",
         "Trazado real LAV Córdoba–Málaga (568 waypoints, Zonas Neutras, túneles y PAETs).",

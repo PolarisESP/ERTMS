@@ -1,0 +1,23 @@
+{
+  "version": "0.10.0-beta",
+  "channel": "beta",
+  "distVersion": "0.10.0-beta",
+  "installerVersion": "0.10.0-beta",
+  "releaseDate": "2026-12-15",
+  "requireFullInstaller": true,
+  "changelog": "ERTMS · Nueva numeración beta\n• Aplicación externa para Train Simulator Classic basada en 1.1.18.\n• Actualizaciones desde PolarisESP/ERTMS con manifiesto directo.\n• Las versiones 1.x requieren instalar esta beta manualmente una vez.",
+  "dist": {
+    "version": "0.10.0-beta",
+    "filename": "dist.zip",
+    "url": "https://github.com/PolarisESP/ERTMS/releases/download/v0.10.0-beta/dist.zip",
+    "sha256": "e34de924cb9b41ce87e5d0270dc0d2fa9882ba711803bf3ca20c49c335390610",
+    "sizeBytes": 3351435
+  },
+  "installer": {
+    "version": "0.10.0-beta",
+    "filename": "ERTMS_Setup.exe",
+    "url": "https://github.com/PolarisESP/ERTMS/releases/download/v0.10.0-beta/ERTMS_Setup.exe",
+    "sha256": "474a71ac52368ca270143aa926c3c96c649f4edb080d955efa0b298fa7f509c6",
+    "sizeBytes": 197743680
+  }
+}
