@@ -9,7 +9,7 @@ const { pipeline } = require('node:stream/promises');
 
 function getUpdateChannelConfig() {
   let updateRepo = 'PolarisESP/ERTMS';
-  let channel = 'stable';
+  let channel = 'beta';
   try {
     const pkgPath = path.resolve(__dirname, '..', 'package.json');
     if (fs.existsSync(pkgPath)) {
@@ -38,7 +38,8 @@ function getEffectiveVersionInfo() {
   if (fs.existsSync(overrideVersionFile)) {
     try {
       const vData = JSON.parse(fs.readFileSync(overrideVersionFile, 'utf-8'));
-      if (vData && vData.version) {
+      // Only load overlays created after the 1.x numbering reset.
+      if (vData?.series === 'external-beta' && vData.version) {
         distOverrideVersion = vData.version;
       }
     } catch (_) {}
@@ -67,7 +68,9 @@ function compareSemver(v1, v2) {
     if (num1 > num2) return 1;
     if (num1 < num2) return -1;
   }
-  return 0;
+  const pre1 = v1?.includes('-beta') || false;
+  const pre2 = v2?.includes('-beta') || false;
+  return Number(pre2) - Number(pre1);
 }
 
 function fetchUrl(targetUrl, timeoutMs = 6000) {
@@ -83,7 +86,7 @@ function fetchUrl(targetUrl, timeoutMs = 6000) {
     }
 
     const client = targetUrl.startsWith('https://') ? https : http;
-    const req = client.get(targetUrl, { headers: { 'User-Agent': 'ERTMS-Polaris-Updater/1.0' } }, (res) => {
+    const req = client.get(targetUrl, { headers: { 'User-Agent': 'ERTMS-Updater/1.0' } }, (res) => {
       // Follow redirects (301, 302, 307, 308)
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         let redirectUrl = res.headers.location;
@@ -183,7 +186,7 @@ async function publishedManifest(config, read = fetchUrl) {
   // es la vía principal y permite que el actualizador siga funcionando.
   const [owner, repo] = updateRepo.split('/');
   const branchManifest = channel === 'beta'
-    ? `https://raw.githubusercontent.com/${owner}/${repo}/main/SUBIR_A_GITHUB_BETA/update-manifest.json`
+    ? `https://raw.githubusercontent.com/${owner}/${repo}/main/beta-update.json`
     : `https://raw.githubusercontent.com/${owner}/${repo}/main/update-manifest.json`;
   try {
     const manifest = JSON.parse(await read(branchManifest, 15000));
@@ -242,7 +245,8 @@ class ErtmsUpdater {
       this.cachedManifest = manifest;
 
       const { activeVersion, pkgVersion } = getEffectiveVersionInfo();
-      const targetVersion = manifest.version || manifest.distVersion || '1.0.0';
+      const targetVersion = manifest.version || manifest.distVersion;
+      if (!targetVersion) throw new Error('Manifiesto sin versión');
 
       const hasUpdate = compareSemver(targetVersion, activeVersion) > 0;
       
@@ -331,6 +335,7 @@ class ErtmsUpdater {
 
         // Write version metadata
         const versionMeta = {
+          series: 'external-beta',
           version: manifest.dist.version || manifest.version,
           updatedAt: new Date().toISOString(),
           distSha256: manifest.dist.sha256,
