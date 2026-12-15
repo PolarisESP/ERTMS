@@ -1,0 +1,242 @@
+{
+  "currentVersion": "1.1.18",
+  "releases": [
+    {
+      "version": "1.1.18",
+      "date": "2026-12-10",
+      "channel": "beta",
+      "title": "Planificador de servicio y aproximación estimada a parada",
+      "changes": [
+        "Importación y selección de paradas del escenario con guardado local por ruta y escenario.",
+        "Curva de aproximación estimada a V meta 0, activable desde Herramientas, usando distancia geográfica del marcador. Pendiente la localización sobre vía y la validación en conducción.",
+        "Lectura de longitudes y conexiones de vía para calcular trayectos mínimos estructurales entre marcadores identificados."
+      ]
+    },
+    {
+      "version": "1.1.17",
+      "date": "2026-12-02",
+      "channel": "beta",
+      "title": "Prioridad LZB y reconocimiento ACK en EBI/sobrevelocidad",
+      "changes": [
+        "Con LZB activo en cabina autorizando V=max, se ignoran restricciones de desvíos secundarios que el LZB no supervisa en vía directa.",
+        "Evita disparos falsos de freno de emergencia en bifurcaciones (p. ej. Bifurcación Málaga) cuando el LZB indica vía libre.",
+        "Requiere reconocimiento con ACK ante sobrevelocidad o intervención de freno de emergencia (EBI) y libera correctamente los mandos de freno del simulador al reconocer y detener/bajar de la velocidad permitida."
+      ]
+    },
+    {
+      "version": "1.1.16",
+      "date": "2026-12-02",
+      "channel": "beta",
+      "title": "Curvas AV, anti-congelación y Planning Area",
+      "changes": [
+        "Evita que la aplicación se congele al perder el foco frente al simulador.",
+        "Curvas de frenado en Alta Velocidad más progresivas y sin disparos indebidos de emergencia ni saltos al alza en la velocidad permitida.",
+        "Separación de las velocidades de la barra de gradiente en el Planning Area para evitar solapamientos."
+      ]
+    },
+    {
+      "version": "1.1.15",
+      "date": "2026-12-01",
+      "channel": "beta",
+      "title": "Telemetría de cabina",
+      "changes": [
+        "Reintento de conexión con los controles de cabina y lectura independiente de límites y señales."
+      ]
+    },
+    {
+      "version": "1.1.14",
+      "date": "2026-12-01",
+      "channel": "beta",
+      "title": "Actualizador y selección de tren",
+      "changes": [
+        "Consulta directa del manifiesto beta y selección de modelos en varias filas."
+      ]
+    },
+    {
+      "version": "1.1.13",
+      "date": "2026-12-01",
+      "channel": "beta",
+      "title": "Correcciones de misión y ruta",
+      "changes": [
+        "Selección de serie al iniciar misión, lectura de consigna y resolución de trazados superpuestos."
+      ]
+    },
+    {
+      "version": "1.1.12",
+      "date": "2026-12-01",
+      "channel": "beta",
+      "title": "Beta 1.1.12 — Soporte S-100, S-102, S-112, S-130 y Separación General de Rutas Próximas",
+      "changes": [
+        "Añadido soporte completo (instalador Lua/Polaris, perfil de controles y velocímetro adaptado) para Renfe AVE S-100, S-102, S-112 (400 km/h) y Alvia S-130 (250 km/h), con lectura real de control de crucero (AFB_Speed / SpeedSet).",
+        "Generalizada la separación de rutas próximas entre sí en route_sync.py: distinción de ancho 1435 mm (LAV/AVE) frente a ancho convencional, afinidad reforzada por escenario activo e histéresis estricta para evitar saltos entre líneas paralelas."
+      ]
+    },
+    {
+      "version": "1.1.11",
+      "date": "2026-11-28",
+      "channel": "beta",
+      "title": "Beta 1.1.11 — Escalas de Velocímetro (140/180/200/250/400), Curva en Cascada y Preaviso Real",
+      "changes": [
+        "Velocímetro ajustable a la Vmax de cada tren (140 para 447/Civia, 180 para 453, 400 para AVE) y selector manual en Ajustes (Auto / 140 / 180 / 200 / 250 / 400).",
+        "Marcador oficial ERTMS de inicio de curva de frenado (├────── amarillo) en la cascada de información del Planning Area, con la escala adaptada al tren.",
+        "Preaviso de curva de frenado ajustado a la distancia real de aproximación (~12 s antes del punto de frenado, sin avisar a 8-10 km).",
+        "Cajón B3 (ATF): muestra la velocidad prefijada del control de crucero únicamente cuando está disponible en el tren; en caso contrario permanece vacío."
+      ]
+    },
+    {
+      "version": "1.1.10",
+      "date": "2026-11-28",
+      "channel": "beta",
+      "title": "Beta 1.1.10 — ASFA Digital Real Integrado en Nivel 0",
+      "changes": [
+        "En Nivel 0 (N0), Area D muestra directamente el equipo ASFA Digital operativo en cabina para cualquier tren sin ASFA nativo (453, S103, BR407, etc.) o en modo espejo con 447/Civia.",
+        "Temporizadores del motor ASFA basados en reloj monotónico (time.monotonic) para evitar reseteos, más detección de LVI/CSV a 300 m, balizas virtuales a 300 m / pie de señal y supervisión de curva real."
+      ]
+    },
+    {
+      "version": "1.1.9",
+      "date": "2026-11-28",
+      "channel": "beta",
+      "title": "Beta 1.1.9 — ASFA Digital Real para 453 sobre la Vía y Actualizador Limpio",
+      "changes": [
+        "Motor ASFA Digital T120/T160 (CONV/AV) operativo sobre cualquier vía en la Renfe 453: combina balizas OnConsistMessage/AWS con balizas virtuales a 300 m y al pie de señal desde Polaris_Signal, supervisión real de curva de velocidad, intervención de freno de emergencia y rearme en parado.",
+        "Rediseño fiel del panel ASFA Digital (Display DIV + Repetidor azul Renfe) con sonidos reales ASFA (baliza corta, reconocimiento y alarma), barra de ventana REC de 3 s y botones activos (MODO, REARME, REBASE, AUMENTO, CONEX, ALARMA).",
+        "Limpieza automática de dist-override obsoleto durante la actualización completa (--silent) para evitar conflictos de versión al actualizar."
+      ]
+    },
+    {
+      "version": "1.1.8",
+      "date": "2026-11-28",
+      "channel": "beta",
+      "title": "Beta 1.1.8 · Pupitre ASFA Digital y V meta",
+      "changes": [
+        "Herramientas abre un pupitre ASFA con lectura del juego y ejemplos interactivos de anuncio de parada y de cambio significativo de velocidad.",
+        "En FS, el recuadro izquierdo sigue la velocidad permitida de la curva. V meta y la distancia corresponden al mismo objetivo, incluso en una parada."
+      ]
+    },
+    {
+      "version": "1.1.7",
+      "date": "2026-11-28",
+      "channel": "beta",
+      "title": "Beta 1.1.7 — V Meta en Curva de Frenado, Audio en Móvil/Tablet y Pantalla Completa",
+      "changes": [
+        "Sincronización 1:1 a 60 Hz reales: wrapper Lua a 0.015 s, caché de lista de controles en puente y odometría/Planning Area a 60 Hz.",
+        "Solicitud de rebase (RADIO) sin ventana molesta del juego: cierra automáticamente el cuadro emergente de RailWorks tras procesar TAB, devuelve el foco al DMI y muestra la respuesta en el apartado de mensajes debajo del velocímetro.",
+        "Cajón B3 renombrado de ATF a V meta: durante la curva de frenado muestra en amarillo la velocidad actual del tren descendiendo progresivamente hacia la meta; en preaviso muestra la velocidad objetivo.",
+        "El botón Activar sonido prepara el audio en el propio teléfono o tablet y reproduce un clic de prueba. La preferencia de silencio se guarda por dispositivo.",
+        "Pantalla completa amplía el DMI y deja accesos a sonido y salida. Si el navegador reserva su barra, la cabina aprovecha el área visible."
+      ]
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.6 — Limpieza de Mensajes en Área E2 y Cabecera",
+      "changes": [
+        "Corregido el spam repetitivo de PROX. ESTACION en rutas universales (como Málaga–Bobadilla): la deduplicación ya usa el nombre normalizado de estación en eventos dinámicos en lugar del PK móvil del tren.",
+        "Filtro anti-duplicados consecutivos en addMsg y ocultación del PK del tren en la tarjeta de estación próxima cuando se navega en modo universal.",
+        "Ajustada la cabecera superior para que TREN CONECTADO no quede tapado por Herramientas cuando el nombre de línea es largo."
+      ]
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.5 — Transmisión Ininterrumpida 60 Hz y Bloqueo Definitivo Anti-LAV",
+      "changes": [
+        "Resolución de ruta y escenarios movida a hilo asíncrono dedicado: el puente RailDriver a 60 Hz nunca se congela ni sufre timeouts (Vía: sin datos / Puente sin respuesta) al salir de Málaga o indexar rutas lejanas.",
+        "Wrapper Lua (polaris_loco_wrapper.lua) blindado con pcall atómico para evitar que Polaris_Sequence quede bloqueado en 0 ante señales o desvíos complejos, y ventana de tolerancia de 5 s en RouteReader.",
+        "Corregido el regex de series con guiones bajos (ES_Renfe_453_1, RNF_447) y bloqueo estricto anti-LAV: useRouteDistance y useActiveTrainData ya nunca saltan al mapa hardcoded de la LAV tras microcortes o al salir de Málaga."
+      ]
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.4 — Planning Area Gráfico Activo, Bloqueo Anti-LAV en Málaga–Bobadilla y Radio Rebase Directo",
+      "changes": [
+        "Eliminada la tabla de texto en Area D: el Planning Area gráfico vuelve a mostrarse reconociendo la vía real (límites, señales, gradiente y estaciones limpias) tanto en N1 (SR/FS) como en STM.",
+        "Bloqueo estricto de ruta y filtrado de estaciones: histéresis de línea activa + malla 20 m + afinidad de material para impedir que tramos próximos (San Andrés, Los Prados, Campanillas) salten a la LAV, eliminando además apartaderos y vías de carga (Muelle, Línea C-1, Vía de contenedores).",
+        "Nuevo botón RADIO en cabina (junto a los iconos de vía) y 'Radio · Rebase' en Menú MODO para solicitar rebase directamente al juego (envío directo de TAB a RailWorks desde PC o Móvil).",
+        "Corregido el actualizador completo en electron/updater.cjs para no eliminar el propio instalador temporal descargado antes de lanzarlo."
+      ]
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.3 — Sincronización 1:1 y Detección Automática de Rutas, Estaciones y Paradas",
+      "changes": [
+        "Sincronización 1:1 en puente y cabina: bucle RailDriver a 60 Hz, wrapper Lua a 0.03 s, poller SSE Electron a 16 ms, aguja PC inmediata y suavizado ultrarrápido (18 ms) en móvil sin retardos de envío en modo espejo.",
+        "Detección automática de ruta activa desde RailWorks (Content/Routes): separa las vías 1435mm de la LAV Córdoba–Málaga para evitar falsos positivos en líneas convencionales colindantes como Málaga–Bobadilla o Catalunya Exprés.",
+        "Lectura automática de estaciones (.bin y .dcsv), PK desde hitos kilométricos y paradas/horarios reales del escenario del jugador (Scenario.bin).",
+        "Panel de Itinerario de Línea, Paradas del Servicio y Próximas Estaciones integrado en Area D para niveles N0 (ASFA) / STM, además de cabecera, Planning Area y INF ADIC.",
+        "Corrección crítica del actualizador automático silencioso (--silent --relaunch): evita que taskkill /T mate al propio instalador hijo y garantiza la reinstalación y reapertura visible de ERTMS.exe (incluso con RailWorks abierto)."
+      ]
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.2 — Puente Móvil SSE 60 FPS, Audio PC Auto-Silenciado y Soporte 453/Civia/447",
+      "changes": [
+        "Soporte en instalador y parches Lua/blueprint para Renfe 453 (FLIRT 3), Renfe Civia y Renfe UT 447, incluyendo captura de balizas ASFA en vía (GRUPO_STR / RS_Spain).",
+        "Nuevo flujo único en tiempo real por SSE (/api/stream), payload compacto HTTP/1.1 y lectura continua de velocidad para eliminar tirones y fallos en el puente móvil.",
+        "Velocímetro suavizado a 60 FPS en móvil y PC con dial estático cacheado.",
+        "Silenciado predeterminado de los sonidos del ordenador al conectar un móvil en el puente móvil (configurable desde Vincular Móvil o Sonidos ETCS).",
+        "Espejo PC ⇄ Móvil reforzado sin rebotes ni sobrescrituras al conectar, y simplificación de niveles ETCS activos a N0 (ASFA), N1 y STM."
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.1 — Espejo REBASE, Móvil Siempre Encendido y Avisos Limpios",
+      "changes": [
+        "Sincronización completa de REBASE (Override) al pulsarlo desde el móvil hacia el PC.",
+        "Pantalla del móvil siempre encendida mediante Screen Wake Lock y respaldo de vídeo silencioso en red local.",
+        "Aviso único por cada túnel y viaducto (eliminados los mensajes duplicados de entrada y salida).",
+        "Corrección de actualización silenciosa (--silent --relaunch) y scroll en el modal de actualizaciones."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-27",
+      "channel": "beta",
+      "title": "Beta 1.1.0 — Multi-ruta Universal, Espejo PC⇄Móvil, Pendiente, REBASE y Más",
+      "changes": [
+        "Multi-ruta universal: detección automática fuera de mapa (funciona en cualquier ruta usando telemetría viva sin techos falsos de Málaga).",
+        "Cabina en espejo PC ⇄ Móvil: sincronización en vivo de puesta en marcha (SoM), nivel, ACK, REBASE, Día/Noche y modo 'Solo pantalla (sin audio duplicado)'.",
+        "Curvas ETCS con pendiente suavizada (media móvil) y pre-intervención SBI (corte de tracción y aviso antes del freno de emergencia EBI).",
+        "REBASE (Override) funcional: techo normativo de 40 km/h e inhibición de disparo por señal roja durante 200 m / 60 s.",
+        "Odómetro PK real en Area E (metros reales en línea o recorrido), contraste Día/Noche funcional y panel INF ADIC con telemetría de ruta.",
+        "Autodetección ampliada de repintados S-103 / ICE 3 en RailWorks.",
+        "Changelog completo integrado en el asistente de instalación y tras actualizar."
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-27",
+      "channel": "stable",
+      "title": "v1.0.1 — Level 0 ASFA, Proxy Móvil y Avisos DMI",
+      "changes": [
+        "Renombrado 'Level 0' a 'Level 0 ASFA' en selector y vista de datos.",
+        "Proxy /data/all en puerto 3000 y prioridad Wi-Fi para lectura de velocidad en móvil.",
+        "Sonido S_info al finalizar curvas de frenado y al cruzar estaciones y bifurcaciones.",
+        "Área C de 3 líneas con hora HH:MM y avisos PROX. / LLEGADA ZONA NEUTRA / VIADUCTO / TUNEL.",
+        "Corrección visual del modal de actualizaciones (createPortal)."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-26",
+      "channel": "stable",
+      "title": "v1.0.0 — Lanzamiento inicial ERTMS Polaris",
+      "changes": [
+        "Overlay desktop Electron + Puente RailDriver 50 Hz + wrappers Lua S-103/BR407.",
+        "Trazado real LAV Córdoba–Málaga (568 waypoints, Zonas Neutras, túneles y PAETs).",
+        "Instalador Windows autónomo y actualizador automático en 1 clic."
+      ]
+    }
+  ]
+}

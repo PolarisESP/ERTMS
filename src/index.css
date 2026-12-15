@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+
+.dmi-target {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% + 30px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+  font: bold 15px Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.dmi-target span {
+  min-width: 36px;
+  border: 1px solid #586675;
+  background: #192c3e;
+  padding: 2px 5px;
+  color: #fff;
+  text-align: center;
+  align-content: center;
+}
+.dmi-target span:nth-child(2) { font-size: 11px; white-space: nowrap; }
+.dmi-target b { display: block; font-size: 15px; line-height: 12px; }
+.dmi-target span:last-child, .dmi-target b { color: #c6d79e; }
+.dmi-route-status { margin: auto; color: #c8d2db; font: 13px Arial, sans-serif; }
+.cab-viewport { height: 100vh; height: 100dvh; }
+.cab-screen-controls {
+  position: fixed;
+  top: max(2px, env(safe-area-inset-top));
+  right: max(2px, env(safe-area-inset-right));
+  z-index: 50;
+  display: flex;
+  background: #071526;
+}
+.cab-screen-controls button {
+  min-height: 36px;
+  padding: 0 8px;
+  color: white;
+  font-size: 12px;
+}

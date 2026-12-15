@@ -1,0 +1,22 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+/ASFA FILES/
+/scratch/asfa-review/
+/scratch/
+/release/
+/SUBIR_A_GITHUB*/
+/release.tar
+__pycache__/
+/server/config.json
+/server/*.png
+/server/*.jpg
+/server/*.xml
+/server/*.bin
+
+/server/ssp_aprendido.json

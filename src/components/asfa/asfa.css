@@ -1,0 +1,306 @@
+.asfa-dialog {
+  margin: auto;
+  width: min(600px, 96vw);
+  max-height: 95dvh;
+  overflow: auto;
+  padding: 0;
+  color: #e7edf3;
+  background: #0e1924;
+  border: 1px solid #3c5368;
+  border-radius: 6px;
+  font: 14px/1.35 Arial, sans-serif;
+  color-scheme: dark;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72);
+}
+.asfa-dialog::backdrop { background: rgba(1, 9, 16, 0.78); }
+.asfa-top, .asfa-settings, .asfa-footer > div { display: flex; align-items: center; gap: 8px; }
+.asfa-top {
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #0a141d;
+  border-bottom: 1px solid #2b4054;
+}
+.asfa-title-wrap { display: flex; align-items: center; gap: 10px; }
+.asfa-brand { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; color: #dbe9f6; }
+.asfa-conn-pill {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+.asfa-conn-pill.is-on { background: #123c28; color: #5ce69a; border: 1px solid #2d7d53; }
+.asfa-conn-pill.is-off { background: #3b1c1c; color: #f78686; border: 1px solid #7d3636; }
+.asfa-top-actions { display: flex; align-items: center; gap: 8px; }
+.asfa-body { padding: 12px 14px; }
+.asfa-dialog button, .asfa-dialog select {
+  padding: 5px 9px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #4c6276;
+  background: #203142;
+  border-radius: 3px;
+}
+.asfa-dialog button:enabled, .asfa-dialog select { cursor: pointer; }
+.asfa-dialog :focus-visible { outline: 2px solid #6dcfff; outline-offset: 2px; }
+.asfa-settings { flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+.asfa-settings select { width: 100%; }
+.asfa-switch { display: flex; gap: 2px; }
+.asfa-switch button { font-size: 12px; padding: 4px 8px; }
+.asfa-switch button[aria-pressed="true"] { background: #cbdae4; color: #122233; font-weight: bold; }
+.asfa-close-btn { font-size: 12px; padding: 4px 10px; }
+
+/* ── DISPLAY DIV ASFA DIGITAL ─────────────────────────────────────────────── */
+.asfa-instrument {
+  width: min(100%, 380px);
+  margin: auto;
+  padding: 12px 14px;
+  border: 2px solid #161b1d;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3c4347 0%, #2c3135 100%);
+  box-shadow: inset 0 1px #6a7277, 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.asfa-lcd {
+  position: relative;
+  aspect-ratio: 5/3;
+  container-type: inline-size;
+  background: #cdd6c6;
+  color: #151813;
+  border: 3px solid #1c2122;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+  font: bold 16px/1.1 Consolas, monospace;
+}
+.asfa-lcd.is-powered-off { background: #5a6157; color: #3d423b; }
+.asfa-lcd-head {
+  position: absolute;
+  inset: 5% 21% 46% 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #2b312a;
+  padding-bottom: 3%;
+}
+.asfa-speed-main { display: flex; align-items: baseline; gap: 4px; }
+.asfa-speed-main output { display: grid; place-items: center; font-size: 20cqw; line-height: 1; }
+.asfa-unit { font-size: 4.4cqw; color: #2d332c; font-weight: 700; }
+
+.asfa-vcontrol-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34%;
+  padding: 2% 3%;
+  color: #f0f2ec;
+  background: #141712;
+  border-radius: 2px;
+}
+.asfa-vcontrol-lbl { font-size: 3.8cqw; letter-spacing: 0.06em; color: #b8c2b3; margin-bottom: 2%; }
+.asfa-vcontrol-box output { font-size: 11cqw; line-height: 1; }
+
+.asfa-digits { display: inline-flex; gap: .045em; }
+.asfa-digit { position: relative; width: .54em; height: .96em; display: block; }
+.asfa-digit b { position: absolute; display: block; background: currentColor; }
+.asfa-digit :is([data-segment=a],[data-segment=d],[data-segment=g]) { left: 8%; width: 84%; height: 12%; clip-path: polygon(0 50%,12% 0,88% 0,100% 50%,88% 100%,12% 100%); }
+.asfa-digit [data-segment=a] { top: 0; } .asfa-digit [data-segment=d] { bottom: 0; } .asfa-digit [data-segment=g] { top: 44%; }
+.asfa-digit :is([data-segment=b],[data-segment=c],[data-segment=e],[data-segment=f]) { width: 21%; height: 44%; clip-path: polygon(50% 0,100% 13%,100% 87%,50% 100%,0 87%,0 13%); }
+.asfa-digit [data-segment=b] { top: 4%; right: 0; } .asfa-digit [data-segment=c] { bottom: 4%; right: 0; }
+.asfa-digit [data-segment=e] { bottom: 4%; left: 0; } .asfa-digit [data-segment=f] { top: 4%; left: 0; }
+
+.asfa-lcd-mid {
+  position: absolute;
+  inset: 57% 21% 7% 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.asfa-train-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 5.2cqw;
+  line-height: 1.05;
+  padding: 2% 4%;
+  border: 1.5px solid #2b312a;
+  border-radius: 2px;
+}
+.asfa-train-type span { font-size: 4cqw; }
+
+.asfa-aspect-symbol { display: flex; align-items: center; gap: 6px; }
+.asfa-lcd-icon { display: inline-block; width: 12cqw; height: 12cqw; border: 2px solid #1c221a; }
+.asfa-lcd-icon.is-ap { border-radius: 50%; background: #e8c714; }
+.asfa-lcd-icon.is-prec { background: linear-gradient(#26a856 50%, #e8c714 50%); }
+.asfa-lcd-icon.is-pre { background: linear-gradient(90deg, #26a856 50%, #e8c714 50%); }
+.asfa-lcd-icon.is-stop { border-radius: 50%; background: #d62d27; }
+.asfa-lcd-icon.is-vl { border-radius: 50%; background: #26a856; }
+.asfa-lcd-icon.is-lvi { display: grid; place-items: center; background: #e8c714; color: #141712; font-size: 8cqw; }
+.asfa-lcd-badge.is-rebase {
+  padding: 2% 5%; border: 2px solid #141712; background: #f0ca24; color: #141712; font-size: 5cqw;
+}
+
+.asfa-aspect {
+  position: absolute;
+  top: 6%;
+  right: 3.5%;
+  width: 12.5%;
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid #262a23;
+  border-radius: 14px;
+  background: #3e433b;
+}
+.asfa-aspect i { aspect-ratio: 1; border: 1px solid #222621; border-radius: 50%; background: #2a2d28; }
+.asfa-aspect i:first-child[data-on=true] { background: #00b853; box-shadow: 0 0 8px #00b853; }
+.asfa-aspect i:nth-child(2)[data-on=true], .asfa-warning.red, .asfa-brake { background: #ed4943; box-shadow: 0 0 8px #ed4943; }
+.asfa-aspect i:last-child[data-on=true], .asfa-warning.amber { background: #f2ce00; box-shadow: 0 0 8px #f2ce00; }
+
+.asfa-controls b { display: inline-block; padding: 2px 7px; font-size: 8cqw; line-height: 1.05; border-radius: 2px; border: 1.5px solid #1a1e18; }
+.asfa-vcurve { font-size: 4.5cqw; padding: 2% 4%; border: 1px solid #2b312a; border-radius: 2px; color: #1b2219; }
+.asfa-rec-bar {
+  position: absolute; left: 4%; right: 21%; bottom: 2%; height: 4px;
+  background: rgba(20, 23, 18, 0.25); border-radius: 2px; overflow: hidden;
+}
+.asfa-rec-bar i { display: block; height: 100%; background: #d62d27; transition: width 0.1s linear; }
+
+.asfa-csv-symbol { display: inline-grid; place-content: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #302a18; background: #e0bd42; font-size: 16px; }
+.asfa-csv-symbol[data-release=true] { animation: asfa-csv-pulse 1s steps(1) infinite; }
+@keyframes asfa-csv-pulse { 50% { opacity: .25; } }
+@keyframes asfa-ack-blink { 0%, 49% { filter: brightness(1.3); box-shadow: 0 0 12px #ffdf17; } 50%, 100% { filter: brightness(0.85); } }
+
+/* ── PANEL REPETIDOR AZUL RENFE ───────────────────────────────────────────── */
+.asfa-repeater {
+  display: grid;
+  grid-template-columns: .48fr 1fr 1.15fr 1.1fr;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 2px solid #122133;
+  border-radius: 4px;
+  background: linear-gradient(125deg, #163754 0 16%, #245379 16% 100%);
+  box-shadow: inset 0 1px #6a88a3;
+}
+.asfa-pilots { display: grid; align-content: space-evenly; gap: 4px; }
+.asfa-pilot { display: flex; align-items: center; gap: 6px; font-size: clamp(10px, 2.5vw, 12px); font-weight: 700; letter-spacing: 0.03em; }
+.asfa-pilot i { width: 13px; height: 13px; flex: none; border: 1.5px solid #081520; border-radius: 50%; background: #465466; }
+.asfa-pilot[data-lit=true] i { background: #5be0ee; box-shadow: 0 0 7px #5be0ee; }
+.asfa-pilot.is-amber[data-lit=true] i { background: #f2ce00; box-shadow: 0 0 7px #f2ce00; }
+
+.asfa-rounds, .asfa-aux { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: center; justify-items: center; }
+.asfa-repeater button, .asfa-grille {
+  display: grid;
+  place-items: center;
+  padding: 1px;
+  height: 36px;
+  width: 100%;
+  font: bold clamp(8px, 1.9vw, 10px)/1 Arial, sans-serif;
+  text-transform: uppercase;
+  background: #b5bdc6;
+  color: #161f25;
+  border: 2px solid #121a21;
+}
+.asfa-rounds button, .asfa-grille { border-radius: 50%; width: min(100%, 52px); font-size: clamp(7.5px, 1.8vw, 9px); }
+.asfa-equipment { display: grid; align-items: center; justify-items: center; gap: 6px; }
+.asfa-equipment button { width: min(100%, 32px); height: 32px; font-size: 18px; }
+.asfa-equipment button[data-active="true"] { background: #5ce69a; color: #0b2416; }
+.asfa-equipment button:last-child { border-radius: 50%; background: #151c20; }
+.asfa-equipment i { height: 20px; width: 5px; background: #d6bb6b; }
+.asfa-rounds button:nth-child(2) { background: #65a7b2; }
+.asfa-rounds button:nth-child(3) { background: #a5a8a6; }
+.asfa-grille { background: repeating-linear-gradient(90deg, #485360 0 1px, #a3abb3 1px 3px); }
+.asfa-rounds button:first-child { background: #37434a; color: #edf0ec; }
+.asfa-rounds button:enabled:hover { filter: brightness(1.1); }
+.asfa-rounds button:nth-child(2):enabled { background: #67f0ff; box-shadow: 0 0 8px rgba(103, 240, 255, 0.7); }
+.asfa-aux button { width: min(100%, 38px); height: 34px; background: #d7dad5; font-size: 17px; }
+.asfa-aux button[data-active="true"] { background: #ffda44; box-shadow: 0 0 8px rgba(255, 218, 68, 0.7); }
+.asfa-diamond { position: relative; width: 13px; height: 13px; transform: rotate(45deg); border: 2px solid #252a23; background: #d1b44e; }
+.asfa-diamond::after { content: ''; position: absolute; top: 8px; left: 12px; height: 8px; width: 2px; background: #252a23; transform: rotate(-45deg); }
+.asfa-cross { color: #9c3830; font: bold 26px/1 Arial, sans-serif; }
+.asfa-rebase-glyph { border-left: 2px solid currentColor; padding-left: 1px; font: bold 18px/1 Arial, sans-serif; }
+
+/* ── PULSADORES GRANDES DE RECONOCIMIENTO ─────────────────────────────────── */
+.asfa-acks {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px;
+  margin: 8px 0 10px;
+  background: #1f303f;
+  border: 1px solid #354c61;
+  border-radius: 4px;
+}
+.asfa-acks button { display: grid; place-items: center; width: 60px; height: 42px; padding: 4px; border: 2px solid #0a141d; background: #354557; }
+.asfa-acks button:enabled { border-color: #f0e494; }
+.asfa-acks button.is-blinking { animation: asfa-ack-blink 0.65s infinite; }
+.asfa-acks i { display: block; width: 32px; height: 26px; border: 2px solid #182129; }
+.asfa-acks .asfa-ap i { width: 26px; border-radius: 50%; background: #827941; }
+.asfa-acks .asfa-ap:enabled i { background: #ffdf17; }
+.asfa-prec i { background: linear-gradient(#51865c 50%, #a19447 50%); }
+.asfa-prec:enabled i { background: linear-gradient(#3fd172 50%, #ffdf17 50%); }
+.asfa-pre i { display: grid; place-items: center; background: linear-gradient(90deg, #51865c 50%, #a19447 50%); }
+.asfa-pre:enabled i { background: linear-gradient(90deg, #3fd172 50%, #ffdf17 50%); }
+.asfa-pre i::before { content: ''; width: 12px; height: 12px; border: 3px solid #dee4dc; background: #171e23; }
+
+.asfa-footer p { margin: 0 0 6px; font-weight: 600; color: #dbe6f0; }
+.asfa-footer small { color: #9fb2c4; }
+
+/* ── MODO INTEGRADO EN CABINA (AREA D · NIVEL 0, 270px ancho) ─────────────── */
+.asfa-embedded {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #061220;
+  color: #e7edf3;
+  overflow: hidden;
+  user-select: none;
+}
+.asfa-body.is-embedded {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+}
+.asfa-body.is-embedded .asfa-instrument {
+  width: 100%;
+  padding: 6px;
+  margin: 0;
+}
+.asfa-body.is-embedded .asfa-lcd {
+  aspect-ratio: 16 / 9;
+}
+.asfa-body.is-embedded .asfa-repeater {
+  margin-top: 0;
+  padding: 6px;
+  gap: 4px;
+  grid-template-columns: .42fr 1fr 1.15fr 1.1fr;
+}
+.asfa-body.is-embedded .asfa-pilot { font-size: 9px; gap: 4px; }
+.asfa-body.is-embedded .asfa-pilot i { width: 9px; height: 9px; }
+.asfa-body.is-embedded .asfa-repeater button,
+.asfa-body.is-embedded .asfa-grille { height: 24px; font-size: 7.5px; }
+.asfa-body.is-embedded .asfa-rounds button,
+.asfa-body.is-embedded .asfa-grille { width: 32px; }
+.asfa-body.is-embedded .asfa-equipment button { width: 22px; height: 22px; font-size: 13px; }
+.asfa-body.is-embedded .asfa-aux button { width: 26px; height: 24px; font-size: 13px; }
+.asfa-body.is-embedded .asfa-acks {
+  margin: 0;
+  padding: 5px;
+  gap: 8px;
+}
+.asfa-body.is-embedded .asfa-acks button { width: 46px; height: 30px; }
+.asfa-body.is-embedded .asfa-acks i { width: 22px; height: 18px; }
+.asfa-body.is-embedded .asfa-acks .asfa-ap i { width: 18px; }
+.asfa-body.is-embedded .asfa-footer {
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  padding: 0 2px;
+}
+@media (max-height: 485px) and (min-width: 580px) {
+  .asfa-dialog { width: min(860px, 97vw); }
+  .asfa-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 7px 12px; }
+  .asfa-settings, .asfa-footer { grid-column: 1 / -1; margin: 0; }
+  .asfa-instrument { grid-row: span 2; }
+  .asfa-repeater, .asfa-acks { margin: 0; }
+}
