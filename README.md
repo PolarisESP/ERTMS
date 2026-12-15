@@ -1,12 +1,12 @@
-# ERTMS Polaris · Train Simulator Classic
+# ERTMS · Train Simulator Classic
 
-**ES** · Conduce en la pantalla principal y usa un segundo monitor, una tablet o el móvil como pantalla de conducción ETCS. Polaris reúne la velocidad, los próximos cambios de límite y los avisos del tren en una aplicación externa para Windows.
+**ES** · Conduce en la pantalla principal y usa un segundo monitor, una tablet o el móvil como pantalla de conducción ETCS. ERTMS reúne la velocidad, los próximos cambios de límite y los avisos del tren en una aplicación externa para Windows.
 
-**EN** · Keep the cab on your main screen and use a second monitor, tablet or phone as an ETCS driver display. Polaris brings speed, upcoming restrictions and train alerts together in a standalone Windows app.
+**EN** · Keep the cab on your main screen and use a second monitor, tablet or phone as an ETCS driver display. ERTMS brings speed, upcoming restrictions and train alerts together in a standalone Windows app.
 
 **[Descargar para Windows x64 / Download for Windows x64](https://github.com/PolarisESP/ERTMS/releases/latest/download/ERTMS_Setup.exe)** · [Español](#español) · [English](#english) · [Desarrollo / Development](#development)
 
-![Pantalla de Polaris con la Renfe 453 seleccionada, velocímetro y mensajes de servicio](docs/ertms-polaris.webp)
+![Pantalla de ERTMS con la Renfe 453 seleccionada, velocímetro y mensajes de servicio](docs/ertms-polaris.webp)
 
 *Renfe 453 · Modo SR / SR mode · Esperando datos de vía / Waiting for track data*
 
@@ -14,20 +14,20 @@
 
 ### Tu primera circulación
 
-1. **Instala Polaris** con [ERTMS_Setup.exe](https://github.com/PolarisESP/ERTMS/releases/latest/download/ERTMS_Setup.exe). El instalador incluye la interfaz y el puente de telemetría. No necesitas instalar Python ni Node.js, y no se modifican las cabinas.
-2. **Abre un escenario** en Train Simulator Classic, toma el control del tren y abre Polaris. Introduce el número de maquinista, el número de tren y los datos de la composición.
+1. **Instala ERTMS** con [ERTMS_Setup.exe](https://github.com/PolarisESP/ERTMS/releases/latest/download/ERTMS_Setup.exe). El instalador incluye la interfaz y el puente de telemetría. No necesitas instalar Python ni Node.js, y no se modifican las cabinas.
+2. **Abre un escenario** en Train Simulator Classic, toma el control del tren y abre ERTMS. Introduce el número de maquinista, el número de tren y los datos de la composición.
 3. **Durante la marcha**, consulta la velocidad actual en el velocímetro. Si hay datos de vía, el panel de planificación muestra los próximos cambios de velocidad y la distancia al objetivo. Los avisos y cambios de modo aparecen en el registro inferior.
 4. **Prepara las paradas** desde Herramientas. Puedes importar las del escenario, seleccionar las de tu servicio y guardar la selección por ruta y escenario. La distancia estimada al marcador de estación puede diferir de la distancia real por vía.
 
 ### El móvil o la tablet como pantalla de cabina
 
-Conecta el dispositivo a la misma red local que el PC. En Polaris, abre **Herramientas → Vincular Móvil** y escanea el código QR. La pantalla se abre en el navegador, sin instalar otra aplicación. Si usas varias tarjetas de red, selecciona la IP del PC que corresponde a tu red doméstica. También puedes abrir la dirección que aparece junto al QR.
+Conecta el dispositivo a la misma red local que el PC. En ERTMS, abre **Herramientas → Vincular Móvil** y escanea el código QR. La pantalla se abre en el navegador, sin instalar otra aplicación. Si usas varias tarjetas de red, selecciona la IP del PC que corresponde a tu red doméstica. También puedes abrir la dirección que aparece junto al QR.
 
 El PC mantiene la conexión con el simulador. El acceso móvil usa HTTP en el puerto 3000. Úsalo en una red privada de confianza.
 
 ### Trenes y rutas
 
-Polaris reconoce **diez perfiles**. La identificación del tren no garantiza que todas las versiones del complemento proporcionen los mismos datos.
+ERTMS reconoce **diez perfiles**. La identificación del tren no garantiza que todas las versiones del complemento proporcionen los mismos datos.
 
 | Servicio | Material reconocido |
 | --- | --- |
@@ -36,7 +36,7 @@ Polaris reconoce **diez perfiles**. La identificación del tren no garantiza que
 | Renfe Cercanías | 447, Civia 463/464/465 y 453 (Stadler FLIRT 3) |
 | Alta velocidad internacional | DB BR 407 y TGV Duplex |
 
-Por ejemplo, los perfiles del S-103 y el BR 407 buscan canales de velocidad objetivo LZB. En el S-100, S-102, S-112 y S-130, la disponibilidad de objetivos depende de la información de vía que reciba Polaris. El velocímetro puede funcionar aunque el panel de planificación esté esperando datos.
+Por ejemplo, los perfiles del S-103 y el BR 407 buscan canales de velocidad objetivo LZB. En el S-100, S-102, S-112 y S-130, la disponibilidad de objetivos depende de la información de vía que reciba ERTMS. El velocímetro puede funcionar aunque el panel de planificación esté esperando datos.
 
 | Ruta | Cobertura en la versión 1.1.18 |
 | --- | --- |
@@ -56,20 +56,20 @@ Por ejemplo, los perfiles del S-103 y el BR 407 buscan canales de velocidad obje
 
 ### Your first run
 
-1. **Install Polaris** using [ERTMS_Setup.exe](https://github.com/PolarisESP/ERTMS/releases/latest/download/ERTMS_Setup.exe). It includes the display and telemetry bridge. No separate Python or Node.js installation is needed. The installer leaves cab models untouched.
-2. **Start a scenario** in Train Simulator Classic, take control of the train and launch Polaris. Enter your driver ID, train number and formation details.
+1. **Install ERTMS** using [ERTMS_Setup.exe](https://github.com/PolarisESP/ERTMS/releases/latest/download/ERTMS_Setup.exe). It includes the display and telemetry bridge. No separate Python or Node.js installation is needed. The installer leaves cab models untouched.
+2. **Start a scenario** in Train Simulator Classic, take control of the train and launch ERTMS. Enter your driver ID, train number and formation details.
 3. **While driving**, read your current speed on the dial. When track data is available, the planning area shows upcoming speed changes and the distance to the target. The lower message log records alerts and mode changes.
 4. **Plan your stops** in the Tools menu. Import scenario stops, select the ones served by your train and save the selection for that route and scenario. Estimated distance to a station marker may differ from actual track distance.
 
 ### Use a phone or tablet as your display
 
-Connect your device to the same local network as your PC. Open **Herramientas → Vincular Móvil** in Polaris and scan the QR code. The display opens in your browser without a separate app. If your PC has multiple network adapters, select the IP address for your home network. You can also enter the address shown next to the QR code.
+Connect your device to the same local network as your PC. Open **Herramientas → Vincular Móvil** in ERTMS and scan the QR code. The display opens in your browser without a separate app. If your PC has multiple network adapters, select the IP address for your home network. You can also enter the address shown next to the QR code.
 
 The PC stays connected to the simulator. Mobile access uses HTTP on port 3000. Use a trusted private network.
 
 ### Trains and routes
 
-Polaris recognises **ten train profiles**. Available data varies between add-ons and versions, even when the train is identified correctly.
+ERTMS recognises **ten train profiles**. Available data varies between add-ons and versions, even when the train is identified correctly.
 
 | Service | Recognised rolling stock |
 | --- | --- |
@@ -78,7 +78,7 @@ Polaris recognises **ten train profiles**. Available data varies between add-ons
 | Renfe commuter services | 447, Civia 463/464/465 and 453 (Stadler FLIRT 3) |
 | International high speed | DB BR 407 and TGV Duplex |
 
-For example, the S-103 and BR 407 profiles look for LZB target speed channels. On the S-100, S-102, S-112 and S-130, targets depend on the track information Polaris receives. The speedometer can work while the planning area is still waiting for data.
+For example, the S-103 and BR 407 profiles look for LZB target speed channels. On the S-100, S-102, S-112 and S-130, targets depend on the track information ERTMS receives. The speedometer can work while the planning area is still waiting for data.
 
 | Route | Coverage in version 1.1.18 |
 | --- | --- |
@@ -91,7 +91,7 @@ For example, the S-103 and BR 407 profiles look for LZB target speed channels. O
 ### How the display gets its data
 
 - **Train.** The [Python bridge](server/connecterandsender.py) connects to the TSC RailDriver API through `RailDriver64.dll`. It identifies the locomotive with `GetLocoName`, lists controls with `GetControllerList` and reads values with `GetControllerValue`. Train profiles map different manufacturers’ control names to common readings.
-- **Track.** The [route reader](server/route_sync.py) analyses local RailWorks files and scenario markers. [Position tracking](src/hooks/useRouteDistance.ts) combines simulator coordinates, speed and simulation time. Near Málaga, for example, Polaris checks the route before applying the high-speed profile to avoid confusing it with the Bobadilla line.
+- **Track.** The [route reader](server/route_sync.py) analyses local RailWorks files and scenario markers. [Position tracking](src/hooks/useRouteDistance.ts) combines simulator coordinates, speed and simulation time. Near Málaga, for example, ERTMS checks the route before applying the high-speed profile to avoid confusing it with the Bobadilla line.
 - **Display.** The [supervision model](src/utils/etcs.ts) uses distance, target speed, gradient and brake percentage to calculate permitted speed. Electron delivers [live updates](src/utils/telemetryStream.ts) to the React interface.
 
 ## Development
