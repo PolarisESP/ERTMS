@@ -1,53 +1,49 @@
-![ERTMS Polaris — Train Simulator Classic · 260 km/h → 80 km/h](docs/polaris.svg)
+# ERTMS Polaris · Train Simulator Classic
 
-**English** · An external ETCS driver display for Train Simulator Classic. Follow live speed, upcoming restrictions and braking curves on a second screen.
+**ES** · Convierte un segundo monitor en la pantalla de conducción ERTMS de tu tren. Polaris lee la telemetría de Train Simulator Classic y reúne el velocímetro, la información de vía y los mensajes de cabina en una aplicación externa para Windows.
 
-**Español** · Pantalla externa de conducción ETCS para Train Simulator Classic. Consulta en tiempo real la velocidad, las próximas restricciones y las curvas de frenado en un segundo monitor.
+**EN** · Turn a second monitor into an ERTMS driver display. Polaris reads live telemetry from Train Simulator Classic and brings the speedometer, track information and cab messages together in a standalone Windows app.
 
-[English](#english) · [Español](#español) · [Quick start / Inicio rápido](#run) · [MIT](LICENSE)
+[Español](#español) · [English](#english) · [Instalación / Setup](#run) · [MIT](LICENSE)
 
-## English
+![ERTMS Polaris — Renfe 453 / Stadler FLIRT 3](docs/ertms-polaris.webp)
 
-**How fast can you approach an 80 km/h restriction?** The chart above comes from the same [speed calculation](src/utils/etcs.ts) that powers the display. On level track with a brake percentage of 150%, the model gives 191.1 km/h at 2 km and 117.1 km/h at 500 m. These are simulated permitted speeds, not recorded train speeds.
-
-Try the [example](examples/approach.mjs) with **Node.js 24** from the repository root. No simulator or package installation is required. Change 80 to another target speed in km/h.
-
-```sh
-node examples/approach.mjs 80
-```
-
-### From the simulator to the display
-
-- The [Python bridge](server/connecterandsender.py) reads RailDriver telemetry. [Train profiles](src/hooks/useActiveTrainData.ts) account for differences between rolling stock.
-- [Electron](electron/main.cjs) starts the bridge and hosts the interface. React receives updates through [server-sent events](src/utils/telemetryStream.ts).
-- The [supervision model](src/utils/etcs.ts) combines distance, gradient and braking performance. The [service planner](src/hooks/useServiceStop.ts) tracks the next scheduled stop.
-
-**Scope** · Version 1.1.18 runs outside the cab. Data coverage varies by train and route. Station approach distances are geographic estimates and may differ from track distance, particularly on curves. For simulation only.
+*Renfe 453 · Modo SR · Esperando datos de vía / SR mode · Waiting for track data*
 
 ## Español
 
-**¿A qué velocidad puedes aproximarte a una limitación de 80 km/h?** La gráfica de portada usa el mismo [cálculo de velocidad](src/utils/etcs.ts) que la pantalla. En vía horizontal, con un porcentaje de frenado del 150 %, el modelo permite 191,1 km/h a 2 km y 117,1 km/h a 500 m. La curva representa el límite calculado en cada punto, no la velocidad registrada del tren.
+### Una segunda pantalla para conducir en TSC
 
-Prueba el [ejemplo](examples/approach.mjs) con **Node.js 24** desde la raíz del repositorio. Funciona sin instalar el simulador ni descargar dependencias. Cambia 80 por otra velocidad objetivo en km/h.
+Mantén la vista de la cabina en el monitor principal y abre Polaris a pantalla completa en el segundo. La aplicación funciona fuera del juego y no necesita modificar el modelo 3D de la cabina.
 
-```sh
-node examples/approach.mjs 80
-```
+1. **Prepara el servicio.** Introduce el número de maquinista y de tren, selecciona la composición y revisa sus datos.
+2. **Durante la marcha**, consulta la velocidad actual, la velocidad objetivo y la distancia hasta la próxima restricción.
+3. **Anticipa las paradas.** Selecciona las estaciones del escenario y sigue la distancia estimada a la próxima parada.
 
-### Del simulador a la pantalla
+La captura muestra la interfaz real con una composición Renfe 453 seleccionada. A la izquierda está el velocímetro, en el centro se presenta la información de vía y en la parte inferior se registran los mensajes del servicio.
 
-- El [puente de Python](server/connecterandsender.py) lee la telemetría de RailDriver. Los [perfiles de tren](src/hooks/useActiveTrainData.ts) adaptan la lectura a cada modelo.
-- [Electron](electron/main.cjs) inicia el puente y aloja la interfaz. React recibe las actualizaciones mediante [eventos enviados por el servidor](src/utils/telemetryStream.ts).
-- El [modelo de supervisión](src/utils/etcs.ts) combina distancia, pendiente y capacidad de frenado. El [planificador de servicio](src/hooks/useServiceStop.ts) sigue la próxima parada prevista.
+La información disponible depende del tren y la ruta. La distancia a las estaciones se estima mediante coordenadas y puede diferir del recorrido por vía. Uso exclusivo en simulación.
 
-**Alcance** · La versión 1.1.18 funciona fuera de la cabina. Los datos disponibles dependen del tren y la ruta. La distancia a la estación se estima a partir de coordenadas y puede diferir del recorrido por vía, sobre todo en curvas. Uso exclusivo en simulación.
+## English
+
+### A second screen for driving in TSC
+
+Keep the cab view on your main monitor and run Polaris full screen on the second. The app runs outside the game and requires no changes to the 3D cab model.
+
+1. **Set up your service.** Enter the driver ID and train number, select a formation and review its details.
+2. **While driving**, check your current speed, target speed and distance to the next restriction.
+3. **Plan station stops.** Select stops from the scenario and follow the estimated distance to the next station.
+
+The screenshot shows the actual interface with a Renfe 453 formation selected. The speedometer sits on the left, track information appears in the center and service messages are logged along the bottom.
+
+Available data varies by train and route. Station distances are geographic estimates and may differ from actual track distance. For simulation only.
 
 <a id="run"></a>
 ## Quick start / Inicio rápido
 
 **Windows · Node.js 24 · Python 3.11 x64 · Train Simulator Classic**
 
-Install Python with the Windows launcher. Run in PowerShell from the repository root.  
+Install Python with the Windows launcher. Run in PowerShell from the repository root.<br>
 Instala Python con el lanzador de Windows. Ejecuta estos comandos en PowerShell desde la raíz del repositorio.
 
 ```powershell
@@ -58,7 +54,7 @@ npm run build
 npm run app
 ```
 
-Start a scenario and take control of a train. If the display keeps waiting, check the [local telemetry endpoint](http://127.0.0.1:8085/data/all).  
+Start a scenario and take control of a train. If the display keeps waiting, check the [local telemetry endpoint](http://127.0.0.1:8085/data/all).<br>
 Abre un escenario y toma el control del tren. Si la pantalla sigue esperando, comprueba la [telemetría local](http://127.0.0.1:8085/data/all).
 
 ---
